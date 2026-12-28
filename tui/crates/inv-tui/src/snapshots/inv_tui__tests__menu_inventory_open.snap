@@ -1,0 +1,28 @@
+---
+source: crates/inv-tui/src/tests.rs
+expression: render(&app)
+---
+" invSys │ Main Menu                    192.168.1.10:8000 [DEMO]  admin  12/28/26"
+"┌ Main Menu ───────────────────────────────────────────────────────────────────┐"
+"│                                                                              │"
+"│   1  Inventory  ›        ┌ Inventory ─────────────────┐                      │"
+"│   2  Purchasing  ›       │ 1  Items                   │                      │"
+"│                          │ 2  Adjustments             │                      │"
+"│   9  Exit                │ 3  Item Inquiry            │                      │"
+"│                          │ 4  Stock Status            │                      │"
+"│                          └────────────────────────────┘                      │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│Type a number or highlighted letter. 1 1 = Items, 2 2 = Orders.               │"
+"└──────────────────────────────────────────────────────────────────────────────┘"
+"                                                                                "
+" F1^G Help  Esc Back  ^Q Quit                                         Inventory "

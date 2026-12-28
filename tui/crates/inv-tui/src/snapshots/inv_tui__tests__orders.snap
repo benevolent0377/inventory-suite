@@ -1,0 +1,28 @@
+---
+source: crates/inv-tui/src/tests.rs
+expression: render(&app)
+---
+" invSys │ Orders / Receiving           192.168.1.10:8000 [DEMO]  admin  12/28/26"
+"┌ Orders / Receiving ──────────────────────────────────────────────────────────┐"
+"│1 open order(s). Enter to receive.                                            │"
+"│                                                                              │"
+"│PO #   Date       Vendor                        Lines In stk      Total Status│"
+"│103    2026-12-20 Elijah's Fishery                  2      0      30.00 Open  │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"└──────────────────────────────────────────────────────────────────────────────┘"
+"                                                                                "
+" F1^G Help  F3^T Filter  F4^R Refresh  Esc Back                                 "

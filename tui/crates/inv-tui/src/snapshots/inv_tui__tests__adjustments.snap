@@ -1,0 +1,28 @@
+---
+source: crates/inv-tui/src/tests.rs
+expression: render(&app)
+---
+" invSys │ Inventory Adjustments        192.168.1.10:8000 [DEMO]  admin  12/28/26"
+"┌ Inventory Adjustments ───────────────────────────────────────────────────────┐"
+"│ Type*........... S R=Receipt I=Issue A=Adjust (+) S=Sale L=Liquidation       │"
+"│ Item #*.........                      F2                                     │"
+"│ Description.....                                                             │"
+"│ On hand.........                                                             │"
+"│ Quantity*.......                                                             │"
+"│ Reason / ref*... sale                                                        │"
+"│                                                                              │"
+"│ Posted this session                                                          │"
+"│ Sale                2.5  190                  on hand now 2.5                │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"└──────────────────────────────────────────────────────────────────────────────┘"
+" Posted Sale of 2.5 x 190. On hand now 2.5.                                     "
+" F1^G Help  F2^L Lookup  F10^S Save/Post  Esc Back                   Type: Sale "

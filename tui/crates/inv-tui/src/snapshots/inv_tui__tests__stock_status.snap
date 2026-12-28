@@ -1,0 +1,28 @@
+---
+source: crates/inv-tui/src/tests.rs
+expression: render(&app)
+---
+" invSys │ Stock Status                 192.168.1.10:8000 [DEMO]  admin  12/28/26"
+"┌ Stock Status ────────────────────────────────────────────────────────────────┐"
+"│3 shown of 3 items   On hand: 135   At cost: 168.75                           │"
+"│                                                                              │"
+"│Item #     Description         Vendor         On hand       Min     Short Stat│"
+"│221        Big Fish            Elijah's Fis         0        50        50 OUT │"
+"│190        Fish                Elijah's Fis        35       100        65 CRIT│"
+"│AURO-001   Aurora Supply Co It Elijah's Fis       100         8         0 OK  │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"└──────────────────────────────────────────────────────────────────────────────┘"
+"                                                                                "
+" F1^G Help  F3^T Filter  F6^E Export  F4^R Refresh  Esc Back        Filter: all "
