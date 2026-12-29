@@ -23,6 +23,7 @@ const emptyForm = {
   duplicate_item_numbers: "",
   vendor_id: "",
   vendor_item_id: "",
+  location_id: "",
 };
 
 function relativeProfitValue(cost, price) {
@@ -35,6 +36,7 @@ export default function ProductsPage() {
   const [searchParams] = useSearchParams();
   const [products, setProducts] = useState([]);
   const [vendors, setVendors] = useState([]);
+  const [locations, setLocations] = useState([]);
   const [vendorFilter, setVendorFilter] = useState("");
   const [searchText, setSearchText] = useState("");
   const [searchField, setSearchField] = useState("all");
@@ -63,14 +65,16 @@ export default function ProductsPage() {
   const [requestInitialIds, setRequestInitialIds] = useState([]);
 
   const load = async () => {
-    const [productData, vendorData, stockData, logisticsData] = await Promise.all([
+    const [productData, vendorData, stockData, logisticsData, locationData] = await Promise.all([
       request("/api/products"),
       request("/api/vendors"),
       request("/api/stock"),
       request("/api/logistics"),
+      request("/api/locations"),
     ]);
     setProducts(productData);
     setVendors(vendorData);
+    setLocations(locationData || []);
     setStock(stockData);
     setLogistics(logisticsData.items || logisticsData || []);
     if (vendorData.length) {
@@ -114,6 +118,7 @@ export default function ProductsPage() {
       duplicate_item_numbers: (product.duplicate_item_numbers || []).join(", "),
       vendor_item_id: product.vendor_item_id || "",
       vendor_id: product.vendor_id ?? (vendors.length ? String(vendors[0].id) : ""),
+      location_id: product.location_id ?? "",
     });
   }
 
@@ -195,6 +200,7 @@ export default function ProductsPage() {
       duplicate_item_numbers: (raw.duplicate_item_numbers || "").split(",").map((s) => s.trim()).filter(Boolean),
       vendor_item_id: (raw.vendor_item_id || "").trim(),
       vendor_id: raw.vendor_id === "" ? null : Number(raw.vendor_id),
+      location_id: raw.location_id === "" || raw.location_id == null ? null : Number(raw.location_id),
     };
   }
 
@@ -293,6 +299,12 @@ export default function ProductsPage() {
           </select>
         </label>
         <label>Vendor Item ID<input value={form.vendor_item_id} onChange={(e) => setForm({ ...form, vendor_item_id: e.target.value })} /></label>
+        <label>Location
+          <select value={form.location_id} onChange={(e) => setForm({ ...form, location_id: e.target.value })}>
+            <option value="">No location</option>
+            {locations.map((location) => <option key={location.id} value={location.id}>{location.name}</option>)}
+          </select>
+        </label>
         <label>Price<input type="number" step="any" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} /></label>
         <label>Cost<input type="number" step="any" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} /></label>
         <label>Required Backstock<input type="number" step="any" value={form.required_backstock} onChange={(e) => setForm({ ...form, required_backstock: e.target.value })} /></label>
@@ -308,7 +320,7 @@ export default function ProductsPage() {
             content: (
               <div className="table-scroll">
               <table className="data-table">
-        <thead><tr><th>SKU</th><th>Name</th><th>Description</th><th>Vendor</th><th>Vendor Item ID</th><th>Price</th><th>Last Price</th><th>Cost</th><th>Required</th><th>On Hand</th><th>Overhead Days</th><th>Overhead Months</th><th>Actions</th></tr></thead>
+        <thead><tr><th>SKU</th><th>Name</th><th>Description</th><th>Vendor</th><th>Vendor Item ID</th><th>Location</th><th>Price</th><th>Last Price</th><th>Cost</th><th>Required</th><th>On Hand</th><th>Overhead Days</th><th>Overhead Months</th><th>Actions</th></tr></thead>
         <tbody>
           {visibleProducts.map((product) => (
             <tr key={product.id}>
@@ -326,6 +338,7 @@ export default function ProductsPage() {
               </td>
                <td>{vendors.find((vendor) => vendor.id === product.vendor_id)?.name || "-"}</td>
                <td>{product.vendor_item_id || "-"}</td>
+              <td>{product.location?.name || "-"}</td>
               <td>{formatMoney(product.price)}</td>
               <td>{product.last_price == null ? "-" : formatMoney(product.last_price)}</td>
               <td>{formatMoney(product.cost)}</td>
@@ -438,6 +451,12 @@ export default function ProductsPage() {
                 </select>
               </label>
               <label>Vendor Item ID<input value={editForm.vendor_item_id} onChange={(e) => setEditForm({ ...editForm, vendor_item_id: e.target.value })} /></label>
+              <label>Location
+                <select value={editForm.location_id} onChange={(e) => setEditForm({ ...editForm, location_id: e.target.value })}>
+                  <option value="">No location</option>
+                  {locations.map((location) => <option key={location.id} value={location.id}>{location.name}</option>)}
+                </select>
+              </label>
               <label>Price<input type="number" step="any" value={editForm.price} onChange={(e) => setEditForm({ ...editForm, price: e.target.value })} /></label>
               <label>Cost<input type="number" step="any" value={editForm.cost} onChange={(e) => setEditForm({ ...editForm, cost: e.target.value })} /></label>
               <label>Required Backstock<input type="number" step="any" value={editForm.required_backstock} onChange={(e) => setEditForm({ ...editForm, required_backstock: e.target.value })} /></label>

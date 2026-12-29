@@ -1,6 +1,6 @@
 from fastapi import FastAPI
 
-from app.routers import activity, auth, health, help, logistics, maintenance, messages, movements, orders, products, requests, search, stock, table_editor, users, vendors
+from app.routers import activity, auth, health, help, locations, logistics, maintenance, messages, movements, orders, products, requests, search, stock, table_editor, users, vendors
 
 
 def register_routers(app: FastAPI):
@@ -13,6 +13,7 @@ def register_routers(app: FastAPI):
     app.include_router(movements.router, prefix="/api")
     app.include_router(vendors.router, prefix="/api")
     app.include_router(orders.router, prefix="/api")
+    app.include_router(locations.router, prefix="/api")
     app.include_router(logistics.router, prefix="/api")
     app.include_router(requests.router, prefix="/api")
     app.include_router(search.router, prefix="/api")

@@ -62,6 +62,29 @@ import os
 if os.path.exists(DEMO_DB_PATH):
     _bootstrap_admin(True, passkey=admin_key)
 
+
+def _bootstrap_locations(demo=False):
+    # Seed the default locations used by the product location dropdown. Admins
+    # can add more through the locations API; existing rows are left untouched.
+    token = set_demo_db(demo)
+    try:
+        db = SessionLocal()
+        try:
+            for name in ("Store", "Warehouse"):
+                exists = db.query(models.Location).filter(models.Location.name == name).first()
+                if not exists:
+                    db.add(models.Location(name=name))
+            db.commit()
+        finally:
+            db.close()
+    finally:
+        reset_demo_db(token)
+
+
+_bootstrap_locations(False)
+if os.path.exists(DEMO_DB_PATH):
+    _bootstrap_locations(True)
+
 app = FastAPI(title="Inventory Suite API")
 
 app.add_middleware(
