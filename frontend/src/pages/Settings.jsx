@@ -1,5 +1,6 @@
 import { useTheme } from "../theme/useTheme";
 import { useEffect, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
 import { request } from "../api/client";
 import { notify } from "../utils/notify";
 
@@ -49,6 +50,7 @@ export default function SettingsPage() {
   const [addUserEmail, setAddUserEmail] = useState("");
   const [addUserPasskey, setAddUserPasskey] = useState("");
   const [addUserConfirmPasskey, setAddUserConfirmPasskey] = useState("");
+  const [showAddUserPasskey, setShowAddUserPasskey] = useState(false);
   const [addUserLoading, setAddUserLoading] = useState(false);
   const [users, setUsers] = useState([]);
 
@@ -109,6 +111,7 @@ export default function SettingsPage() {
       setAddUserEmail("");
       setAddUserPasskey("");
       setAddUserConfirmPasskey("");
+      setShowAddUserPasskey(false);
       setShowAddUser(false);
       const data = await request("/api/users");
       setUsers(data || []);
@@ -219,7 +222,7 @@ export default function SettingsPage() {
               <label>
                 Passkey
                 <input
-                  type="password"
+                  type={showAddUserPasskey ? "text" : "password"}
                   value={addUserPasskey}
                   onChange={(event) => setAddUserPasskey(event.target.value)}
                   required
@@ -229,13 +232,23 @@ export default function SettingsPage() {
               <label>
                 Confirm Passkey
                 <input
-                  type="password"
+                  type={showAddUserPasskey ? "text" : "password"}
                   value={addUserConfirmPasskey}
                   onChange={(event) => setAddUserConfirmPasskey(event.target.value)}
                   required
                   minLength={8}
                 />
               </label>
+              <div className="form-actions">
+                <button
+                  type="button"
+                  className="secondary"
+                  aria-pressed={showAddUserPasskey}
+                  onClick={() => setShowAddUserPasskey((visible) => !visible)}
+                >
+                  {showAddUserPasskey ? <><EyeOff size={14} /> Hide Passkeys</> : <><Eye size={14} /> Show Passkeys</>}
+                </button>
+              </div>
               <div className="form-actions">
                 <button type="submit" disabled={addUserLoading}>
                   {addUserLoading ? "Creating..." : "Create User"}
@@ -250,6 +263,7 @@ export default function SettingsPage() {
                     setAddUserEmail("");
                     setAddUserPasskey("");
                     setAddUserConfirmPasskey("");
+                    setShowAddUserPasskey(false);
                     setError("");
                   }}
                 >
