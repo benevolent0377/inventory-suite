@@ -85,7 +85,7 @@ function TableEditorTab({ tableName, columns }) {
       {error && <p className="error">{error}</p>}
       <p>Total rows: {total}</p>
       {loading && <p>Loading...</p>}
-      <div style={{ overflow: "auto" }}>
+      <div className="table-scroll">
         <table className="data-table">
           <thead>
             <tr>

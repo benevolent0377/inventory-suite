@@ -306,6 +306,7 @@ export default function ProductsPage() {
           {
             label: "Items",
             content: (
+              <div className="table-scroll">
               <table className="data-table">
         <thead><tr><th>SKU</th><th>Name</th><th>Description</th><th>Vendor</th><th>Vendor Item ID</th><th>Price</th><th>Last Price</th><th>Cost</th><th>Required</th><th>On Hand</th><th>Overhead Days</th><th>Overhead Months</th><th>Actions</th></tr></thead>
         <tbody>
@@ -342,6 +343,7 @@ export default function ProductsPage() {
           ))}
         </tbody>
       </table>
+              </div>
             ),
           },
           {
@@ -349,6 +351,7 @@ export default function ProductsPage() {
             content: (
               <div className="dashboard-panel">
                 <h3>Logistics</h3>
+                <div className="table-scroll">
                 <table className="data-table">
                   <thead><tr><th>SKU</th><th>Name</th><th>On Hand</th><th>Required</th><th>Shortage</th><th>Status</th><th>Urgency</th><th>RPV</th><th>Order Qty</th><th>Actions</th></tr></thead>
                   <tbody>
@@ -368,6 +371,7 @@ export default function ProductsPage() {
                     ))}
                   </tbody>
                 </table>
+                </div>
               </div>
             ),
           },

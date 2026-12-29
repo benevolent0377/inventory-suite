@@ -413,6 +413,7 @@ const [orderSort, setOrderSort] = useState("desc");
             <span><strong>Total</strong> {formatMoney(order.total_cost)}</span>
           </div>
           <p className="order-hint">An item is only added to stock when both Processed and Received are checked.</p>
+          <div className="table-scroll">
           <table className="data-table">
             <thead><tr><th>Item</th><th>Vendor Item ID</th><th>Qty</th><th>Expected Arrival</th><th>Processed</th><th>Received</th></tr></thead>
             <tbody>
@@ -442,6 +443,7 @@ const [orderSort, setOrderSort] = useState("desc");
               ))}
             </tbody>
           </table>
+          </div>
         </div>
       ))}
                </div>
@@ -496,6 +498,7 @@ const [orderSort, setOrderSort] = useState("desc");
              <span><strong>Total Qty</strong> {requestRow.total_requested_quantity}</span>
              {requestRow.linked_order_id ? <span><strong>Order</strong> #{requestRow.linked_order_id}</span> : null}
            </div>
+           <div className="table-scroll">
            <table className="data-table">
              <thead><tr><th>Item</th><th>Vendor Item ID</th><th>Qty</th><th>Status</th></tr></thead>
              <tbody>
@@ -509,6 +512,7 @@ const [orderSort, setOrderSort] = useState("desc");
                ))}
              </tbody>
            </table>
+           </div>
            {requestRow.status === "open" && (
              <div className="edit-modal-actions" style={{ marginTop: "0.5rem" }}>
                <button type="button" onClick={() => fillRequest(requestRow)}>Fill</button>

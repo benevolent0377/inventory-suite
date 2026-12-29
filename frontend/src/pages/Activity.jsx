@@ -49,6 +49,7 @@ export default function ActivityPage() {
         <button type="submit" disabled={loading}>{loading ? "Loading..." : "Filter"}</button>
       </form>
       <p>Total: {data.total}</p>
+      <div className="table-scroll">
       <table className="data-table">
         <thead><tr><th>Time</th><th>User</th><th>Action</th><th>Entity</th><th>Status</th><th>Client</th></tr></thead>
         <tbody>
@@ -64,6 +65,7 @@ export default function ActivityPage() {
           ))}
         </tbody>
       </table>
+      </div>
     </div>
   );
 }

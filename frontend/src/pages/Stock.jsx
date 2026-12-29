@@ -81,6 +81,7 @@ export default function StockPage() {
       </form>
         </div>
         <div className="stock-table-panel">
+          <div className="table-scroll">
           <table className="data-table">
         <thead><tr><th>SKU</th><th>Product</th><th>On Hand</th><th>Reserved</th></tr></thead>
         <tbody>
@@ -94,6 +95,7 @@ export default function StockPage() {
           ))}
         </tbody>
       </table>
+          </div>
         </div>
       </div>
     </div>
