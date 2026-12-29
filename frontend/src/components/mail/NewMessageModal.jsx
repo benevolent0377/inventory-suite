@@ -60,6 +60,13 @@ export default function NewMessageModal({ isOpen, onClose, onSent }) {
     }
   }
 
+  function handleKeyDown(event) {
+    if (event.key === "Enter" && !event.shiftKey) {
+      event.preventDefault();
+      if (!loading) handleSubmit(event);
+    }
+  }
+
   if (!isOpen) return null;
 
   return (
@@ -89,8 +96,9 @@ export default function NewMessageModal({ isOpen, onClose, onSent }) {
             <textarea
               value={body}
               onChange={(e) => setBody(e.target.value)}
+              onKeyDown={handleKeyDown}
               rows={4}
-              placeholder="Type a message..."
+              placeholder="Type a message... (Enter to send, Shift+Enter for new line)"
               required
             />
           </label>
