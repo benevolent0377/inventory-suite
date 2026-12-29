@@ -1404,6 +1404,16 @@ button {
   gap: 8px;
 }
 
+.mail-refresh-spinning {
+  animation: mail-refresh-spin 0.8s linear infinite;
+}
+
+@keyframes mail-refresh-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
 .mail-popup-body {
   display: flex;
   flex: 1;
