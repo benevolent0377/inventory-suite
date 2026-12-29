@@ -277,6 +277,9 @@ export default function SettingsPage() {
             <option value={1800}>30 minutes</option>
           </select>
         </label>
+        {/* Admin accounts have no passkey change/reset field; passkey resets
+            for admins are also blocked by the API. */}
+        {!isAdmin && (
         <form onSubmit={handleChangePasskey}>
           <label>
             Current Passkey
@@ -288,6 +291,7 @@ export default function SettingsPage() {
           </label>
           <button type="submit">Update Passkey</button>
         </form>
+        )}
       </section>
 
       {isAdmin && (
