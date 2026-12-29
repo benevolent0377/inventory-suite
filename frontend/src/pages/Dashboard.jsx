@@ -270,6 +270,7 @@ export default function DashboardPage() {
   const orderIndex = (
     <div className="dashboard-panel">
       <h3>Order Index</h3>
+      <div className="table-scroll">
       <table className="data-table">
         <thead><tr><th>ID</th><th>Placed By</th><th>Vendor</th><th>Status</th><th>Total</th></tr></thead>
         <tbody>
@@ -284,6 +285,7 @@ export default function DashboardPage() {
           ))}
         </tbody>
       </table>
+      </div>
       <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "8px" }}>
         <button type="button" onClick={() => navigate("/orders?tab=orders")}>See more</button>
       </div>
@@ -303,6 +305,7 @@ export default function DashboardPage() {
         <div className="stat-card"><span>Total On Hand</span><strong>{logistics.total_on_hand}</strong></div>
         <div className="stat-card"><span>Inventory Cost</span><strong>{formatMoney(logistics.total_inventory_cost)}</strong></div>
       </div>
+      <div className="table-scroll">
       <table className="data-table">
         <thead><tr><th>SKU</th><th>Name</th><th>On Hand</th><th>Required</th><th>Shortage</th><th>Status</th><th>Urgency</th><th>RPV</th><th>Order Qty</th><th>Actions</th></tr></thead>
         <tbody>
@@ -325,6 +328,7 @@ export default function DashboardPage() {
           ))}
         </tbody>
       </table>
+      </div>
       <div style={{ display: "flex", justifyContent: "flex-end", marginTop: "8px" }}>
         <button type="button" onClick={() => navigate("/products?tab=logistics")}>See more</button>
       </div>

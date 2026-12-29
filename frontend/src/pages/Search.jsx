@@ -58,6 +58,7 @@ export default function SearchPage() {
       {(filter === "all" || filter === "products") && results.products.length > 0 && (
         <section className="search-section">
           <h3>Products</h3>
+          <div className="table-scroll">
           <table className="data-table">
             <thead><tr><th>ID</th><th>SKU</th><th>Name</th><th>Category</th><th>Vendor</th><th>Price</th><th>Cost</th><th>Actions</th></tr></thead>
             <tbody>
@@ -66,12 +67,14 @@ export default function SearchPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </section>
       )}
 
       {(filter === "all" || filter === "vendors") && results.vendors.length > 0 && (
         <section className="search-section">
           <h3>Vendors</h3>
+          <div className="table-scroll">
           <table className="data-table">
             <thead><tr><th>ID</th><th>Name</th><th>Contact</th><th>Email</th><th>Phone</th><th>Actions</th></tr></thead>
             <tbody>
@@ -80,12 +83,14 @@ export default function SearchPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </section>
       )}
 
       {(filter === "all" || filter === "orders") && results.orders.length > 0 && (
         <section className="search-section">
           <h3>Orders</h3>
+          <div className="table-scroll">
           <table className="data-table">
             <thead><tr><th>ID</th><th>Placed By</th><th>Vendor</th><th>Tracking</th><th>Total</th><th>Status</th><th>Items</th><th>Actions</th></tr></thead>
             <tbody>
@@ -94,12 +99,14 @@ export default function SearchPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </section>
       )}
 
       {(filter === "all" || filter === "logistics") && (results.logistics || []).length > 0 && (
         <section className="search-section">
           <h3>Logistics</h3>
+          <div className="table-scroll">
           <table className="data-table">
             <thead><tr><th>SKU</th><th>Name</th><th>On Hand</th><th>Required</th><th>Shortage</th><th>Status</th><th>Urgency</th><th>Order Qty</th><th>Actions</th></tr></thead>
             <tbody>
@@ -108,6 +115,7 @@ export default function SearchPage() {
               ))}
             </tbody>
           </table>
+          </div>
         </section>
       )}
 

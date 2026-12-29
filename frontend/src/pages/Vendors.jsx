@@ -102,6 +102,7 @@ export default function VendorsPage() {
           {
             label: "Vendors",
             content: (
+              <div className="table-scroll">
               <table className="data-table">
         <thead><tr><th>Name</th><th>Contact</th><th>Email</th><th>Phone</th><th>Address</th><th>Notes</th><th>Actions</th></tr></thead>
         <tbody>
@@ -138,6 +139,7 @@ export default function VendorsPage() {
           ))}
         </tbody>
       </table>
+              </div>
             ),
           },
         ]}

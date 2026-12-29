@@ -2404,3 +2404,74 @@ html[data-reduce-motion="true"] *::after {
   overflow-x: auto;
   max-width: 100%;
 }
+
+/* Scrolling layout for admin data tables */
+.table-scroll {
+  max-width: 100%;
+  max-height: min(65vh, 720px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel);
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent), transparent 45%) transparent;
+}
+
+.table-scroll::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+.table-scroll::-webkit-scrollbar-track {
+  background: color-mix(in srgb, var(--panel-strong), transparent 60%);
+  border-radius: 999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent), transparent 45%);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
+}
+
+.table-scroll::-webkit-scrollbar-thumb:hover {
+  background: var(--accent);
+  background-clip: content-box;
+}
+
+/* Keep scrollbars visible on table containers even where dashboard hides them */
+.dashboard-page .table-scroll,
+.dashboard-page .table-scroll * {
+  scrollbar-width: thin;
+  -ms-overflow-style: auto;
+}
+
+.dashboard-page .table-scroll *::-webkit-scrollbar {
+  display: block;
+  width: 10px;
+  height: 10px;
+}
+
+.table-scroll .data-table {
+  width: 100%;
+  min-width: 100%;
+  margin: 0;
+}
+
+.table-scroll .data-table th,
+.table-scroll .data-table td {
+  min-width: 6.5rem;
+  max-width: 22rem;
+}
+
+.table-scroll .data-table th {
+  z-index: 2;
+  box-shadow: 0 1px 0 var(--border);
+}
+
+@media (max-width: 750px) {
+  .table-scroll {
+    max-height: 55vh;
+  }
+}
