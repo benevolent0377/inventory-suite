@@ -4,6 +4,7 @@ import { Eye, EyeOff } from "lucide-react";
 import { request } from "../api/client";
 import { notify } from "../utils/notify";
 import { confirm } from "../utils/confirm";
+import CsvExportImport from "../components/ui/CsvExportImport";
 
 const THEMES = [
   { value: "cephalon-teal", label: "Cephalon Teal" },
@@ -428,6 +429,9 @@ export default function SettingsPage() {
           </div>
         </section>
       )}
+
+      {/* CSV export/import is admin-only; the API enforces it too. */}
+      {isAdmin && <CsvExportImport />}
 
       {error && <p className="error">{error}</p>}
     </div>
