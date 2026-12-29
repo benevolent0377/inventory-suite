@@ -1,6 +1,6 @@
 [data-theme = "grineer"] {
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: var(--text-h);
   --mono: ui-monospace, Consolas, monospace;
   --text: #f4e5d8;
   --text-h: #fff8ef;

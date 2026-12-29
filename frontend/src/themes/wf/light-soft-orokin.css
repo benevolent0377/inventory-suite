@@ -1,6 +1,6 @@
 [data-theme = "light-soft-orokin"] {
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: var(--text-h);
   --mono: ui-monospace, Consolas, monospace;
   --text: #2a2118;
   --text-h: #14100c;

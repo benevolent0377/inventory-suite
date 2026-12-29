@@ -33,7 +33,7 @@
   place-items: center;
   border-radius: var(--radius);
   background: linear-gradient(120deg, var(--accent), var(--accent-2));
-  color: white;
+  color: var(--on-accent);
   font-weight: 700;
   font-size: 0.85rem;
   box-shadow: 0 8px 18px var(--shadow-hover-color);
@@ -132,7 +132,7 @@
 
   .sidebar-item.active {
   background: linear-gradient(120deg, var(--accent), var(--accent-2));
-  color: white;
+  color: var(--on-accent);
   box-shadow: 0 8px 18px var(--shadow-hover-color);
   position: relative;
   overflow: hidden;
