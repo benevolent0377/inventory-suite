@@ -1,6 +1,6 @@
 [data-theme = "solar"] {
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: var(--text-h);
   --mono: ui-monospace, Consolas, monospace;
   --text: #f7eadf;
   --text-h: #fff8f1;

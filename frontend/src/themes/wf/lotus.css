@@ -1,6 +1,6 @@
 [data-theme = "lotus"] {
   --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
-  --heading: system-ui, 'Segoe UI', Roboto, sans-serif;
+  --heading: var(--text-h);
   --mono: ui-monospace, Consolas, monospace;
   --text: #eef2ff;
   --text-h: #ffffff;

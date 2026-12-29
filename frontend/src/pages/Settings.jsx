@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { request } from "../api/client";
 import { notify } from "../utils/notify";
+import { confirm } from "../utils/confirm";
 
 const THEMES = [
   { value: "cephalon-teal", label: "Cephalon Teal" },
@@ -55,6 +56,9 @@ export default function SettingsPage() {
   const [showAddUserPasskey, setShowAddUserPasskey] = useState(false);
   const [addUserLoading, setAddUserLoading] = useState(false);
   const [users, setUsers] = useState([]);
+  const [locations, setLocations] = useState([]);
+  const [newLocationName, setNewLocationName] = useState("");
+  const [locationSaving, setLocationSaving] = useState(false);
 
   useEffect(() => {
     document.documentElement.dataset.layoutDensity = layoutDensity;
@@ -79,6 +83,9 @@ export default function SettingsPage() {
     if (!isAdmin) return;
     request("/api/users")
       .then((data) => setUsers(data || []))
+      .catch((err) => setError(err.message));
+    request("/api/locations")
+      .then((data) => setLocations(data || []))
       .catch((err) => setError(err.message));
   }, [isAdmin]);
 
@@ -158,6 +165,38 @@ export default function SettingsPage() {
       localStorage.setItem("inventory-user", JSON.stringify({ ...stored, idle_timeout_seconds: seconds }));
       window.dispatchEvent(new CustomEvent("inventory-user-changed"));
       notify(seconds < 60 ? `Idle timeout set to ${seconds} seconds` : `Idle timeout set to ${seconds / 60} minutes`);
+    } catch (err) {
+      setError(err.message);
+    }
+  }
+
+  async function handleAddLocation(event) {
+    event.preventDefault();
+    const name = newLocationName.trim();
+    if (!name) return;
+    setError("");
+    setLocationSaving(true);
+    try {
+      await request("/api/locations", { method: "POST", body: JSON.stringify({ name }) });
+      setNewLocationName("");
+      const data = await request("/api/locations", { skipCache: true });
+      setLocations(data || []);
+      notify(`Location ${name} added`);
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setLocationSaving(false);
+    }
+  }
+
+  async function handleDeleteLocation(location) {
+    if (!(await confirm(`Delete location "${location.name}"? Products using it will be set to no location.`))) return;
+    setError("");
+    try {
+      await request(`/api/locations/${location.id}`, { method: "DELETE" });
+      const data = await request("/api/locations", { skipCache: true });
+      setLocations(data || []);
+      notify("Location deleted");
     } catch (err) {
       setError(err.message);
     }
@@ -348,6 +387,40 @@ export default function SettingsPage() {
                 </div>
               );
             })}
+          </div>
+        </section>
+      )}
+
+      {isAdmin && (
+        <section className="settings-section">
+          <h3>Locations</h3>
+          <p className="muted">Locations appear in the location dropdown on the items page.</p>
+          <form className="form-row" onSubmit={handleAddLocation}>
+            <label>
+              New Location
+              <input
+                value={newLocationName}
+                onChange={(event) => setNewLocationName(event.target.value)}
+                placeholder="e.g. Store, Warehouse"
+                required
+              />
+            </label>
+            <button type="submit" disabled={locationSaving || !newLocationName.trim()}>
+              {locationSaving ? "Adding..." : "Add Location"}
+            </button>
+          </form>
+          <div className="user-list" style={{ marginTop: "1rem" }}>
+            {locations.length === 0 && <p className="muted">No locations yet.</p>}
+            {locations.map((location) => (
+              <div
+                key={location.id}
+                className="user-list-row"
+                style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.5rem", padding: "0.5rem 0", borderBottom: "1px solid var(--border)" }}
+              >
+                <strong>{location.name}</strong>
+                <button type="button" className="secondary" onClick={() => handleDeleteLocation(location)}>Delete</button>
+              </div>
+            ))}
           </div>
         </section>
       )}

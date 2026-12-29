@@ -4,6 +4,17 @@ from typing import List, Optional
 from pydantic import BaseModel, ConfigDict, Field
 
 
+class LocationCreate(BaseModel):
+    name: str
+
+
+class LocationRead(LocationCreate):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    created_at: Optional[datetime] = None
+
+
 class ProductCreate(BaseModel):
     sku: str
     name: str
@@ -18,6 +29,7 @@ class ProductCreate(BaseModel):
     duplicate_item_numbers: List[str] = []
     vendor_id: int
     vendor_item_id: str = ""
+    location_id: Optional[int] = None
 
 
 class ProductRead(ProductCreate):
@@ -26,6 +38,7 @@ class ProductRead(ProductCreate):
     id: int
     vendor_id: Optional[int] = None
     last_price: Optional[float] = None
+    location: Optional[LocationRead] = None
     created_at: Optional[datetime] = None
 
 

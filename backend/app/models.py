@@ -1,6 +1,15 @@
 from sqlalchemy import Boolean, Column, DateTime, Float, ForeignKey, Integer, String, func
 from sqlalchemy.types import JSON
+from sqlalchemy.orm import relationship
 from .db import Base
+
+
+class Location(Base):
+    __tablename__ = "locations"
+
+    id = Column(Integer, primary_key=True, index=True)
+    name = Column(String, unique=True, index=True, nullable=False)
+    created_at = Column(DateTime, server_default=func.now())
 
 
 class Product(Base):
@@ -21,6 +30,8 @@ class Product(Base):
     duplicate_item_numbers = Column(JSON, default=list)
     vendor_id = Column(Integer, ForeignKey("vendors.id"), nullable=True)
     vendor_item_id = Column(String, default="")
+    location_id = Column(Integer, ForeignKey("locations.id"), nullable=True)
+    location = relationship("Location", lazy="joined")
     created_at = Column(DateTime, server_default=func.now())
 
 
