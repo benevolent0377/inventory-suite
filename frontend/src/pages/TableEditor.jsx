@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { request } from "../api/client";
 import TabbedCard from "../components/ui/TabbedCard";
+import CsvExportImport from "../components/ui/CsvExportImport";
 import { confirm } from "../utils/confirm";
 import { notify } from "../utils/notify";
 
@@ -210,6 +211,10 @@ export default function TableEditorPage() {
         </div>
         {resetStatus && <p>{resetStatus}</p>}
       </section>
+
+      <div style={{ marginTop: "16px" }}>
+        <CsvExportImport />
+      </div>
     </div>
   );
 }

@@ -298,14 +298,35 @@ option {
 
 .tab-list {
   display: flex;
+  flex-wrap: nowrap;
   gap: 6px;
   padding: 8px;
   border-bottom: 1px solid var(--border);
   background: linear-gradient(180deg, var(--panel-strong), var(--panel));
   border-radius: var(--radius) var(--radius) 0 0;
+  /* Tab selectors scroll horizontally so every tab is reachable on small screens. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--accent), transparent 45%) transparent;
+}
+
+.tab-list::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tab-list::-webkit-scrollbar-thumb {
+  background: color-mix(in srgb, var(--accent), transparent 45%);
+  border-radius: 999px;
+}
+
+.tab-list::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 .tab-button {
+  flex: 0 0 auto;
+  white-space: nowrap;
   height: 28px;
   padding: 0 12px;
   background: transparent;
