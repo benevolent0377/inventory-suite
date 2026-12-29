@@ -18,6 +18,7 @@ import { confirm } from "./utils/confirm";
 import { promptPasskey } from "./utils/promptPasskey";
 import { request } from "./api/client";
 import { notify } from "./utils/notify";
+import { useIdleTimeout } from "./hooks/useIdleTimeout";
 
 import "./themes/index.css";
 import "./themes/allThemes.css";
@@ -45,6 +46,7 @@ function App() {
 function AppFrame() {
   const { theme } = useTheme();
   const navigate = useNavigate();
+  useIdleTimeout();
   const [helpOpen, setHelpOpen] = useState(false);
   const [mailOpen, setMailOpen] = useState(false);
   const [loginReminder, setLoginReminder] = useState(() => {

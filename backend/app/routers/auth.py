@@ -55,6 +55,7 @@ class UserReadAuth(BaseModel):
     email: str = ""
     theme: str = "light"
     is_admin: bool = False
+    idle_timeout_seconds: int = 300
 
 
 TokenResponse.model_rebuild()

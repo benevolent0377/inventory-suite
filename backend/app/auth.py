@@ -15,6 +15,9 @@ SCRYPT_DKLEN = 32
 SALT_BYTES = 16
 TOKEN_BYTES = 32
 SESSION_HOURS = 12
+DEFAULT_IDLE_TIMEOUT_SECONDS = 300
+# Activity timestamps are persisted at most this often to limit database writes.
+ACTIVITY_UPDATE_SECONDS = 30
 
 
 def generate_passkey(length: int = 14) -> str:
@@ -81,14 +84,36 @@ def get_user_by_token(db: Session, raw_token: str | None):
     session = db.query(models.UserSession).filter(models.UserSession.token_hash == token_hash).first()
     if not session:
         return None
+    now = datetime.now(timezone.utc)
     expires_at = session.expires_at
     if expires_at.tzinfo is None:
         expires_at = expires_at.replace(tzinfo=timezone.utc)
-    if expires_at <= datetime.now(timezone.utc):
+    if expires_at <= now:
         db.delete(session)
         db.commit()
         return None
-    return db.get(models.User, session.user_id)
+
+    user = db.get(models.User, session.user_id)
+    if user is None:
+        return None
+
+    # Idle timeout is always enforced, defaulting to 5 minutes.
+    idle_seconds = user.idle_timeout_seconds
+    if not idle_seconds or idle_seconds < 0:
+        idle_seconds = DEFAULT_IDLE_TIMEOUT_SECONDS
+    last_active = session.last_active_at or session.created_at
+    if last_active is not None and last_active.tzinfo is None:
+        last_active = last_active.replace(tzinfo=timezone.utc)
+    if last_active is not None and now - last_active > timedelta(seconds=idle_seconds):
+        db.delete(session)
+        db.commit()
+        return None
+
+    if last_active is None or now - last_active >= timedelta(seconds=ACTIVITY_UPDATE_SECONDS):
+        session.last_active_at = now
+        db.add(session)
+        db.commit()
+    return user
 
 
 def issue_session(db: Session, user: models.User, client_host: str = "") -> str:
@@ -97,6 +122,7 @@ def issue_session(db: Session, user: models.User, client_host: str = "") -> str:
         user_id=user.id,
         token_hash=hashlib.sha256(raw_token.encode("utf-8")).hexdigest(),
         expires_at=datetime.now(timezone.utc) + timedelta(hours=SESSION_HOURS),
+        last_active_at=datetime.now(timezone.utc),
         client_host=client_host or "",
     )
     db.add(session)
