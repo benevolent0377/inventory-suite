@@ -1,0 +1,28 @@
+---
+source: crates/inv-tui/src/tests.rs
+expression: screen
+---
+" invSys │ Main Menu                    192.168.1.10:8000 [DEMO]  admin  12/28/26"
+"┌ Main Menu ───────────────────────────────────────────────────────────────────┐"
+"│                                                                              │"
+"│   ┌ Help ────────────────────────────────────────────────────────────────┐   │"
+"│   │ › = active on this screen.  Any key closes help.                     │   │"
+"│   │                                                                      │   │"
+"│   │ › F1 / Ctrl+G    Help            Ctrl+D         Delete               │   │"
+"│   │   F2 / Ctrl+L    Lookup          Ctrl+U         Clear field          │   │"
+"│   │   F3 / Ctrl+T    Filter        › Ctrl+Q         Quit                 │   │"
+"│   │   F4 / Ctrl+R    Refresh         Tab            Next field           │   │"
+"│   │   F5 / Ctrl+O    Next tab        S-Tab          Prev field           │   │"
+"│   │   F6 / Ctrl+E    Export          PgDn           Next                 │   │"
+"│   │   F7 / Ctrl+K    Check in        PgUp           Prev                 │   │"
+"│   │   F8 / Ctrl+P    Process         C-PgDn         Last                 │   │"
+"│   │   F10 / Ctrl+S   Save/Post       C-PgUp         First                │   │"
+"│   │   Esc            Back            A-1..9         Tab N                │   │"
+"│   │   Ctrl+N         New                                                 │   │"
+"│   │                                                                      │   │"
+"│   │ Ctrl+C quits from anywhere. Fields reject invalid keys as you type.  │   │"
+"│   └──────────────────────────────────────────────────────────────────────┘   │"
+"│Type a number or highlighted letter. 1 1 = Items, 2 2 = Orders.               │"
+"└──────────────────────────────────────────────────────────────────────────────┘"
+"                                                                                "
+" F1^G Help  ^Q Quit                                                             "

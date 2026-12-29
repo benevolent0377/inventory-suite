@@ -1,0 +1,28 @@
+---
+source: crates/inv-tui/src/tests.rs
+expression: render(&app)
+---
+" invSys │ Item Maintenance             192.168.1.10:8000 [DEMO]  admin  12/28/26"
+"┌ Item Maintenance ────────────────────────────────────────────────────────────┐"
+"│ Item #*......... AURO-001             changed                                │"
+"│                                                                              │"
+"│  1:Main   2:Prices   3:Stock                                                 │"
+"│                                                                              │"
+"│ Price........... 59.99                                                       │"
+"│ Cost............        13.24                                                │"
+"│ Last price......                                                             │"
+"│ Margin %........ 77.92                                                       │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"└──────────────────────────────────────────────────────────────────────────────┘"
+"                                                                                "
+" F1^G Help  F10^S Save/Post  F5^O Next tab  ^D Delete  Esc Back  Item: AURO-001 "

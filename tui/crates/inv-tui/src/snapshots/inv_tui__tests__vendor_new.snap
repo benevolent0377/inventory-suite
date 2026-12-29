@@ -1,0 +1,28 @@
+---
+source: crates/inv-tui/src/tests.rs
+expression: render(&app)
+---
+" invSys │ Vendor Maintenance           192.168.1.10:8000 [DEMO]  admin  12/28/26"
+"┌ Vendor Maintenance ──────────────────────────────────────────────────────────┐"
+"│ Vendor #........          saving...                                          │"
+"│                                                                              │"
+"│ Name*........... Northwind                                                   │"
+"│ Contact.........                                                             │"
+"│ Phone...........                                                             │"
+"│ Email...........                                                             │"
+"│ Address.........                                                             │"
+"│ Notes...........                                                             │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"└──────────────────────────────────────────────────────────────────────────────┘"
+"                                                                                "
+" F1^G Help  F10^S Save/Post  ^D Delete  PgDn Next  Esc Back         Vendor: NEW "

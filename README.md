@@ -17,6 +17,15 @@ Inventory Suite is a full-stack inventory and order management app built with a 
 - [User Guide](docs/USER_GUIDE.md): navigation and everyday inventory, orders, and requests workflows.
 - [Support Guide](docs/SUPPORT.md): common access, search, stock, and service troubleshooting.
 
+## Terminal client
+
+[`tui/`](tui/README.md) contains `invsys`, a keyboard-only terminal frontend written in Rust. It uses the same `/api` endpoints as the web app, so both can be used at the same time against the same database.
+
+```bash
+cd tui
+cargo run -p invsys -- --server https://localhost:8000 --cert-fingerprint "<SHA-256 printed by the backend>"
+```
+
 ## Development
 
 Backend:

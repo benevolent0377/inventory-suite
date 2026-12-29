@@ -1,0 +1,27 @@
+[package]
+name = "invsys"
+description = "Keyboard-only terminal client for Inventory Suite."
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+publish.workspace = true
+
+[dependencies]
+inv-core.workspace = true
+inv-api.workspace = true
+inv-tui.workspace = true
+ratatui.workspace = true
+tokio.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+serde.workspace = true
+toml.workspace = true
+directories.workspace = true
+tracing.workspace = true
+tracing-appender.workspace = true
+tracing-subscriber.workspace = true
+time.workspace = true
+
+[lints]
+workspace = true

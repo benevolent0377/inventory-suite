@@ -1,0 +1,28 @@
+---
+source: crates/inv-tui/src/tests.rs
+expression: render(&app)
+---
+" invSys │ Orders / Receiving           192.168.1.10:8000 [DEMO]  admin  12/28/26"
+"┌ Orders / Receiving ──────────────────────────────────────────────────────────┐"
+"│PO 103  2026-12-20  Elijah's Fishery  by Administrator                        │"
+"│Tracking: 1Z999   Total: 30.00   0 of 2 line(s) in stock                      │"
+"│                                                                              │"
+"│Item #     Description                       Qty       Cost Rcv Prc Expected  │"
+"│190        Item 190                           12       1.25  Y   -  2026-12-30│"
+"│221        Item 221                           12       1.25  -   -  2026-12-30│"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│received by bjorn                                                             │"
+"└──────────────────────────────────────────────────────────────────────────────┘"
+"                                                                                "
+" F1^G Help  F7^K Check in  F8^P Process  F4^R Refresh  Esc Back         PO: 103 "

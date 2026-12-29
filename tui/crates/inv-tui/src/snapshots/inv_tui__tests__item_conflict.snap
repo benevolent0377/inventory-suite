@@ -1,0 +1,28 @@
+---
+source: crates/inv-tui/src/tests.rs
+expression: render(&app)
+---
+" invSys │ Item Maintenance             192.168.1.10:8000 [DEMO]  admin  12/28/26"
+"┌ Item Maintenance ────────────────────────────────────────────────────────────┐"
+"│ Item #*......... 190                  changed                                │"
+"│                                                                              │"
+"│  1:Main   2:Prices   3:Stock                                                 │"
+"│                                                                              │"
+"│ Description*.... Fish fresh                                                  │"
+"│ Category........ food                                                        │"
+"│ Unit............ each                                                        │"
+"│ Long des┌ Confirm ─────────────────────────────────────────────────┐         │"
+"│ Vendor #│ Item 190 was changed by another user. Reload their       │         │"
+"│ Vendor i│ version? (Y=reload, N=keep yours)                        │         │"
+"│ Alt item│                                                          │         │"
+"│         │ Y = yes    N / Esc = no                                  │         │"
+"│         └──────────────────────────────────────────────────────────┘         │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"│                                                                              │"
+"└──────────────────────────────────────────────────────────────────────────────┘"
+"                                                                                "
+" F1^G Help  F10^S Save/Post  F5^O Next tab  ^D Delete  Esc Back       Item: 190 "
