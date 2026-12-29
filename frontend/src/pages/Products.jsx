@@ -17,6 +17,7 @@ const emptyForm = {
   unit: "each",
   price: 0,
   cost: 0,
+  expected_margin: 0,
   required_backstock: 0,
   order_overhead_days: 0,
   order_overhead_months: 0,
@@ -112,6 +113,7 @@ export default function ProductsPage() {
       unit: product.unit,
       price: product.price,
       cost: product.cost,
+      expected_margin: product.expected_margin ?? 0,
       required_backstock: product.required_backstock,
       order_overhead_days: product.order_overhead_days,
       order_overhead_months: product.order_overhead_months,
@@ -194,6 +196,7 @@ export default function ProductsPage() {
       ...raw,
       price: Number(raw.price),
       cost: Number(raw.cost),
+      expected_margin: Number(raw.expected_margin) || 0,
       required_backstock: Number(raw.required_backstock),
       order_overhead_days: Number(raw.order_overhead_days),
       order_overhead_months: Number(raw.order_overhead_months),
@@ -307,6 +310,7 @@ export default function ProductsPage() {
         </label>
         <label>Price<input type="number" step="any" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} /></label>
         <label>Cost<input type="number" step="any" value={form.cost} onChange={(e) => setForm({ ...form, cost: e.target.value })} /></label>
+        <label>Expected Margin (price / cost)<input type="number" step="any" min="0" value={form.expected_margin} onChange={(e) => setForm({ ...form, expected_margin: e.target.value })} placeholder="e.g. 1.5" /></label>
         <label>Required Backstock<input type="number" step="any" value={form.required_backstock} onChange={(e) => setForm({ ...form, required_backstock: e.target.value })} /></label>
         <label>Overhead Days<input type="number" step="any" value={form.order_overhead_days} onChange={(e) => setForm({ ...form, order_overhead_days: e.target.value })} /></label>
         <label>Overhead Months<input type="number" step="any" value={form.order_overhead_months} onChange={(e) => setForm({ ...form, order_overhead_months: e.target.value })} /></label>
@@ -366,7 +370,7 @@ export default function ProductsPage() {
                 <h3>Logistics</h3>
                 <div className="table-scroll">
                 <table className="data-table">
-                  <thead><tr><th>SKU</th><th>Name</th><th>On Hand</th><th>Required</th><th>Shortage</th><th>Status</th><th>Urgency</th><th>RPV</th><th>Order Qty</th><th>Actions</th></tr></thead>
+                  <thead><tr><th>SKU</th><th>Name</th><th>On Hand</th><th>Required</th><th>Shortage</th><th>Status</th><th>Urgency</th><th>RPV</th><th>Expected RPV</th><th>Markup</th><th>Order Qty</th><th>Actions</th></tr></thead>
                   <tbody>
                     {(Array.isArray(logistics) ? logistics : (logistics.items || [])).map((item) => (
                       <tr key={item.product_id}>
@@ -378,6 +382,8 @@ export default function ProductsPage() {
                         <td>{item.status}</td>
                         <td><span style={{ color: `hsl(${120 - ((Number(item.urgency) - 1) / 19) * 120}, 85%, 45%)`, fontWeight: 700 }}>{Number(item.urgency).toFixed(2)}</span></td>
                         <td>{relativeProfitValue(item.cost, item.price)?.toFixed(2) ?? "-"}</td>
+                        <td>{item.expected_margin ? Number(item.expected_margin).toFixed(2) : "-"}</td>
+                        <td>{item.needs_markup ? <span style={{ color: "var(--danger)", fontWeight: 700 }}>Markup needed</span> : "-"}</td>
                         <td>{item.order_quantity}</td>
                         <td><button type="button" onClick={() => { setRequestInitialIds([item.product_id]); setRequestModalOpen(true); }}>Request</button></td>
                       </tr>
@@ -459,6 +465,7 @@ export default function ProductsPage() {
               </label>
               <label>Price<input type="number" step="any" value={editForm.price} onChange={(e) => setEditForm({ ...editForm, price: e.target.value })} /></label>
               <label>Cost<input type="number" step="any" value={editForm.cost} onChange={(e) => setEditForm({ ...editForm, cost: e.target.value })} /></label>
+              <label>Expected Margin (price / cost)<input type="number" step="any" min="0" value={editForm.expected_margin} onChange={(e) => setEditForm({ ...editForm, expected_margin: e.target.value })} placeholder="e.g. 1.5" /></label>
               <label>Required Backstock<input type="number" step="any" value={editForm.required_backstock} onChange={(e) => setEditForm({ ...editForm, required_backstock: e.target.value })} /></label>
               <label>Overhead Days<input type="number" step="any" value={editForm.order_overhead_days} onChange={(e) => setEditForm({ ...editForm, order_overhead_days: e.target.value })} /></label>
               <label>Overhead Months<input type="number" step="any" value={editForm.order_overhead_months} onChange={(e) => setEditForm({ ...editForm, order_overhead_months: e.target.value })} /></label>

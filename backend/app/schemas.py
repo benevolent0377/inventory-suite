@@ -23,6 +23,7 @@ class ProductCreate(BaseModel):
     unit: str = "each"
     price: float = 0
     cost: float = 0
+    expected_margin: float = 0
     required_backstock: float = 0
     order_overhead_days: float = 0
     order_overhead_months: float = 0
@@ -169,6 +170,9 @@ class LogisticsItem(BaseModel):
     order_overhead_months: float = 0
     cost: float = 0
     price: float = 0
+    expected_margin: float = 0
+    current_margin: Optional[float] = None
+    needs_markup: bool = False
     status: str
     urgency: float = 1
     order_quantity: float = 0

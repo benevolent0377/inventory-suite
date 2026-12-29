@@ -5,10 +5,32 @@ from fastapi import APIRouter, Body, Depends, HTTPException
 from sqlalchemy.orm import Session
 
 from .. import models, schemas
+from ..audit import log_activity
 from ..auth import require_user
 from ..db import get_db
 
 router = APIRouter(prefix="/orders", tags=["orders"])
+
+
+def apply_last_order_cost(db: Session, order: models.Order, item: models.OrderItem, user):
+    # When an item enters stock, its ordered unit cost becomes the product's
+    # current cost so margins and logistics reflect the latest purchase price.
+    if not item.unit_cost or item.unit_cost <= 0:
+        return
+    product = db.get(models.Product, item.product_id)
+    if not product or product.cost == item.unit_cost:
+        return
+    previous = product.cost or 0
+    product.cost = item.unit_cost
+    log_activity(
+        db,
+        "products.cost_update",
+        user=user,
+        entity_type="product",
+        entity_id=product.id,
+        detail=f"cost auto-updated from {previous} to {item.unit_cost} on order {order.id}",
+        status="success",
+    )
 
 
 def build_order_read(order: models.Order, db: Session) -> schemas.OrderRead:
@@ -172,6 +194,9 @@ def checkin_item(
             if stock.on_hand < 0:
                 stock.on_hand = 0
 
+    if new_in_stock and not previous_in_stock:
+        apply_last_order_cost(db, order, item, user)
+
     all_items = db.query(models.OrderItem).filter(models.OrderItem.order_id == order.id).all()
     order.fulfilled = bool(all_items) and all(i.processed and i.checked_in for i in all_items)
     order.status = "fulfilled" if order.fulfilled else "open"
@@ -222,6 +247,9 @@ def process_item(
             stock.on_hand += delta
             if stock.on_hand < 0:
                 stock.on_hand = 0
+
+    if new_in_stock and not previous_in_stock:
+        apply_last_order_cost(db, order, item, user)
 
     all_items = db.query(models.OrderItem).filter(models.OrderItem.order_id == order.id).all()
     order.fulfilled = bool(all_items) and all(i.processed and i.checked_in for i in all_items)

@@ -54,6 +54,13 @@ def logistics(db: Session = Depends(get_db)):
         priority_score = urgency_weight * 100 + shortage + order_overhead_days + ((product.cost or 0) * (0.01 if slow_order else 0.05))
 
         vendor = vendor_by_id.get(product.vendor_id)
+        cost = product.cost or 0
+        price = product.price or 0
+        expected_margin = product.expected_margin or 0
+        current_margin = (price / cost) if cost > 0 else None
+        # A product needs a markup when its current price no longer meets the
+        # expected margin based on the most recent cost.
+        needs_markup = bool(expected_margin > 0 and cost > 0 and price < cost * expected_margin)
         items.append(
             schemas.LogisticsItem(
                 product_id=product.id,
@@ -65,8 +72,11 @@ def logistics(db: Session = Depends(get_db)):
                 shortage=shortage,
                 order_overhead_days=product.order_overhead_days or 0,
                 order_overhead_months=product.order_overhead_months or 0,
-                cost=product.cost or 0,
-                price=product.price or 0,
+                cost=cost,
+                price=price,
+                expected_margin=expected_margin,
+                current_margin=current_margin,
+                needs_markup=needs_markup,
                 status=status,
                 urgency=urgency,
                 order_quantity=order_quantity,
