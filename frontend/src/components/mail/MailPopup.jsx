@@ -1,5 +1,5 @@
 import { useEffect, useState, useCallback, useRef } from "react";
-import { X, Plus, Reply, Forward, Trash2, MailOpen, Mail } from "lucide-react";
+import { X, Plus, Reply, Forward, Trash2, MailOpen, Mail, RefreshCw } from "lucide-react";
 import { request } from "../../api/client";
 import { notify } from "../../utils/notify";
 import NewMessageModal from "./NewMessageModal";
@@ -9,6 +9,7 @@ export default function MailPopup({ isOpen, onClose }) {
   const [selectedThreadId, setSelectedThreadId] = useState(null);
   const [messages, setMessages] = useState([]);
   const [loading, setLoading] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const [error, setError] = useState("");
   const [newMessageOpen, setNewMessageOpen] = useState(false);
   const [replyingTo, setReplyingTo] = useState(null);
@@ -18,20 +19,20 @@ export default function MailPopup({ isOpen, onClose }) {
   const messagesEndRef = useRef(null);
   const currentUser = JSON.parse(localStorage.getItem("inventory-user") || "{}");
 
-  const loadConversations = useCallback(async () => {
+  const loadConversations = useCallback(async (skipCache = false) => {
     try {
-      const data = await request("/api/messages/threads");
+      const data = await request("/api/messages/threads", { skipCache });
       setConversations(data || []);
     } catch (err) {
       setError(err.message);
     }
   }, []);
 
-  const loadMessages = useCallback(async (threadId) => {
+  const loadMessages = useCallback(async (threadId, skipCache = false) => {
     if (!threadId) return;
     setLoading(true);
     try {
-      const data = await request(`/api/messages/threads/${threadId}`);
+      const data = await request(`/api/messages/threads/${threadId}`, { skipCache });
       setMessages(data || []);
     } catch (err) {
       setError(err.message);
@@ -60,6 +61,19 @@ export default function MailPopup({ isOpen, onClose }) {
       messagesEndRef.current.scrollIntoView({ behavior: "smooth" });
     }
   }, [messages]);
+
+  async function handleRefresh() {
+    if (refreshing) return;
+    setRefreshing(true);
+    try {
+      await Promise.all([
+        loadConversations(true),
+        selectedThreadId ? loadMessages(selectedThreadId, true) : Promise.resolve(),
+      ]);
+    } finally {
+      setRefreshing(false);
+    }
+  }
 
   async function handleSend(body, forwardRecipientIds) {
     if (!forwarding && !body.trim()) return;
@@ -172,6 +186,16 @@ export default function MailPopup({ isOpen, onClose }) {
         <div className="mail-popup-header">
           <h2>Messages</h2>
           <div className="mail-popup-actions">
+            <button
+              type="button"
+              className="icon-button"
+              onClick={handleRefresh}
+              disabled={refreshing}
+              title="Refresh messages"
+              aria-label="Refresh messages"
+            >
+              <RefreshCw size={18} className={refreshing ? "mail-refresh-spinning" : ""} />
+            </button>
             <button type="button" className="icon-button" onClick={() => setNewMessageOpen(true)} title="New message">
               <Plus size={18} />
             </button>

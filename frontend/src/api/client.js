@@ -17,6 +17,8 @@ function clearApiCache() {
 
 export async function request(path, options = {}) {
   const method = (options.method || "GET").toUpperCase();
+  // Manual refreshes can bypass the short-lived read cache.
+  const skipCache = options.skipCache === true;
   const demoDb = localStorage.getItem("inventory-demo-db") === "true";
   const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
   const token = localStorage.getItem("inventory-token") || "";
@@ -26,7 +28,7 @@ export async function request(path, options = {}) {
   const key = cacheKey(path, demoDb);
 
   // Reads may be cached briefly; writes invalidate both normal and demo views.
-  if (method === "GET") {
+  if (method === "GET" && !skipCache) {
     try {
       const cached = JSON.parse(sessionStorage.getItem(key) || "null");
       if (cached && Date.now() - cached.timestamp < CACHE_TTL_MS) {
@@ -62,7 +64,7 @@ export async function request(path, options = {}) {
   if (response.status === 204) return null;
   const data = await response.json();
 
-  if (method === "GET") {
+  if (method === "GET" && !skipCache) {
     try {
       sessionStorage.setItem(key, JSON.stringify({ timestamp: Date.now(), data }));
     } catch {
