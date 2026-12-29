@@ -153,6 +153,21 @@ def reset_passkey(user_id: int, payload: PasskeyResetRequest, db: Session = Depe
     user = db.get(models.User, user_id)
     if not user:
         raise HTTPException(status_code=404, detail="User not found")
+    # Admin accounts must change their own passkey with their current passkey;
+    # another admin cannot reset it for them.
+    if user.is_admin:
+        log_activity(
+            db,
+            "auth.admin_reset_passkey",
+            user=admin,
+            entity_type="user",
+            entity_id=user.id,
+            detail=f"blocked passkey reset for admin {user.username}",
+            status="failure",
+            error="admin passkeys cannot be reset",
+        )
+        db.commit()
+        raise HTTPException(status_code=400, detail="Admin passkeys cannot be reset. Sign in as that admin and use Change Passkey.")
     if len(payload.new_passkey) < 8:
         raise HTTPException(status_code=400, detail="Passkey must be at least 8 characters")
     user.passkey_hash = hash_passkey(payload.new_passkey)
