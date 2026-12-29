@@ -48,6 +48,7 @@ export default function SettingsPage() {
   const [addUserUsername, setAddUserUsername] = useState("");
   const [addUserEmail, setAddUserEmail] = useState("");
   const [addUserPasskey, setAddUserPasskey] = useState("");
+  const [addUserConfirmPasskey, setAddUserConfirmPasskey] = useState("");
   const [addUserLoading, setAddUserLoading] = useState(false);
   const [users, setUsers] = useState([]);
 
@@ -87,6 +88,10 @@ export default function SettingsPage() {
   async function handleAddUser(event) {
     event.preventDefault();
     setError("");
+    if (addUserPasskey !== addUserConfirmPasskey) {
+      setError("Passkeys do not match.");
+      return;
+    }
     setAddUserLoading(true);
     try {
       await request("/api/auth/register", {
@@ -103,6 +108,7 @@ export default function SettingsPage() {
       setAddUserUsername("");
       setAddUserEmail("");
       setAddUserPasskey("");
+      setAddUserConfirmPasskey("");
       setShowAddUser(false);
       const data = await request("/api/users");
       setUsers(data || []);
@@ -220,6 +226,16 @@ export default function SettingsPage() {
                   minLength={8}
                 />
               </label>
+              <label>
+                Confirm Passkey
+                <input
+                  type="password"
+                  value={addUserConfirmPasskey}
+                  onChange={(event) => setAddUserConfirmPasskey(event.target.value)}
+                  required
+                  minLength={8}
+                />
+              </label>
               <div className="form-actions">
                 <button type="submit" disabled={addUserLoading}>
                   {addUserLoading ? "Creating..." : "Create User"}
@@ -233,6 +249,7 @@ export default function SettingsPage() {
                     setAddUserUsername("");
                     setAddUserEmail("");
                     setAddUserPasskey("");
+                    setAddUserConfirmPasskey("");
                     setError("");
                   }}
                 >
