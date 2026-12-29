@@ -307,7 +307,7 @@ export default function DashboardPage() {
       </div>
       <div className="table-scroll">
       <table className="data-table">
-        <thead><tr><th>SKU</th><th>Name</th><th>On Hand</th><th>Required</th><th>Shortage</th><th>Status</th><th>Urgency</th><th>RPV</th><th>Order Qty</th><th>Actions</th></tr></thead>
+        <thead><tr><th>SKU</th><th>Name</th><th>On Hand</th><th>Required</th><th>Shortage</th><th>Status</th><th>Urgency</th><th>RPV</th><th>Expected RPV</th><th>Markup</th><th>Order Qty</th><th>Actions</th></tr></thead>
         <tbody>
           {logistics.items
             .filter((item) => item.status === "critical" || item.status === "out_of_stock")
@@ -322,6 +322,8 @@ export default function DashboardPage() {
               <td>{item.status}</td>
               <td><span style={{ color: `hsl(${120 - ((Number(item.urgency) - 1) / 19) * 120}, 85%, 45%)`, fontWeight: 700 }}>{Number(item.urgency).toFixed(2)}</span></td>
               <td>{relativeProfitValue(item.cost, item.price)?.toFixed(2) ?? "-"}</td>
+              <td>{item.expected_margin ? Number(item.expected_margin).toFixed(2) : "-"}</td>
+              <td>{item.needs_markup ? <span style={{ color: "var(--danger)", fontWeight: 700 }}>Markup needed</span> : "-"}</td>
               <td>{item.order_quantity}</td>
               <td><button type="button" onClick={() => openRequest(item)}>Request</button></td>
             </tr>

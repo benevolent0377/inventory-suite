@@ -24,6 +24,9 @@ class Product(Base):
     price = Column(Float, default=0)
     last_price = Column(Float, nullable=True)
     cost = Column(Float, default=0)
+    # Target price/cost ratio (e.g. 1.5 means price should be 1.5x cost).
+    # 0 disables the markup comparison for the product.
+    expected_margin = Column(Float, default=0)
     required_backstock = Column(Float, default=0)
     order_overhead_days = Column(Float, default=0)
     order_overhead_months = Column(Float, default=0)

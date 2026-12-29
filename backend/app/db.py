@@ -121,6 +121,8 @@ def ensure_schema(engine=None):
                 connection.execute(text("UPDATE products SET description = '' WHERE description IS NULL"))
             if "vendor_item_id" in columns:
                 connection.execute(text("UPDATE products SET vendor_item_id = '' WHERE vendor_item_id IS NULL"))
+            if "expected_margin" in columns:
+                connection.execute(text("UPDATE products SET expected_margin = 0 WHERE expected_margin IS NULL"))
     if inspector.has_table("users"):
         with engine.begin() as connection:
             columns = {column["name"] for column in inspector.get_columns("users")}
