@@ -18,7 +18,7 @@ def create_user(payload: schemas.UserCreate, db: Session = Depends(get_db), admi
     exists = db.query(models.User).filter(models.User.name == payload.name).first()
     if exists:
         raise HTTPException(status_code=400, detail="User name already exists")
-    user = models.User(**payload.model_dump())
+    user = models.User(**payload.model_dump(exclude_none=True))
     db.add(user)
     db.commit()
     db.refresh(user)
@@ -32,7 +32,7 @@ def update_user(user_id: int, payload: schemas.UserCreate, db: Session = Depends
         raise HTTPException(status_code=404, detail="User not found")
     if current.id != user_id and not getattr(current, "is_admin", False):
         raise HTTPException(status_code=403, detail="Admin access required")
-    for key, value in payload.model_dump().items():
+    for key, value in payload.model_dump(exclude_none=True).items():
         setattr(user, key, value)
     db.commit()
     db.refresh(user)

@@ -46,6 +46,9 @@ class User(Base):
     passkey_hash = Column(String, nullable=True)
     passkey_updated_at = Column(DateTime, nullable=True)
     is_admin = Column(Boolean, default=False, nullable=False)
+    # Seconds of inactivity before the user's session is revoked.
+    # Defaults to 5 minutes; configurable from 30 seconds up to 30 minutes.
+    idle_timeout_seconds = Column(Integer, default=300)
     failed_login_attempts = Column(Integer, default=0)
     locked_at = Column(DateTime, nullable=True)
     created_at = Column(DateTime, server_default=func.now())
@@ -114,6 +117,7 @@ class UserSession(Base):
     token_hash = Column(String, nullable=False, unique=True, index=True)
     created_at = Column(DateTime, server_default=func.now())
     expires_at = Column(DateTime, nullable=False, index=True)
+    last_active_at = Column(DateTime, nullable=True)
     client_host = Column(String, default="")
 
 

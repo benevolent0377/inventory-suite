@@ -6,7 +6,13 @@ import { notify } from "../../utils/notify";
 export default function UserGate() {
   const [username, setUsername] = useState("");
   const [passkey, setPasskey] = useState("");
-  const [error, setError] = useState("");
+  const [error, setError] = useState(() => {
+    if (sessionStorage.getItem("inventory-idle-logout") === "1") {
+      sessionStorage.removeItem("inventory-idle-logout");
+      return "You were logged out due to inactivity.";
+    }
+    return "";
+  });
   const [loading, setLoading] = useState(false);
   const [useDemoDb, setUseDemoDb] = useState(() => localStorage.getItem("inventory-demo-db") === "true");
 

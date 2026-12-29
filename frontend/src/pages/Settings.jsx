@@ -32,6 +32,8 @@ export default function SettingsPage() {
   const [reduceMotion, setReduceMotion] = useState(() => localStorage.getItem("inventory-reduce-motion") === "true");
   const [currentPasskey, setCurrentPasskey] = useState("");
   const [newPasskey, setNewPasskey] = useState("");
+  const [accountUser, setAccountUser] = useState(null);
+  const [idleTimeout, setIdleTimeout] = useState(300);
 
   const [isAdmin] = useState(() => {
     const user = localStorage.getItem("inventory-user");
@@ -63,6 +65,15 @@ export default function SettingsPage() {
     document.documentElement.dataset.reduceMotion = reduceMotion ? "true" : "false";
     localStorage.setItem("inventory-reduce-motion", String(reduceMotion));
   }, [reduceMotion]);
+
+  useEffect(() => {
+    request("/api/auth/me")
+      .then((me) => {
+        setAccountUser(me);
+        setIdleTimeout(me.idle_timeout_seconds ?? 300);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     if (!isAdmin) return;
@@ -119,6 +130,36 @@ export default function SettingsPage() {
       setError(err.message);
     } finally {
       setAddUserLoading(false);
+    }
+  }
+
+  async function handleIdleTimeoutChange(event) {
+    const seconds = Number(event.target.value);
+    setIdleTimeout(seconds);
+    setError("");
+    if (!accountUser) return;
+    try {
+      await request(`/api/users/${accountUser.id}`, {
+        method: "PUT",
+        body: JSON.stringify({
+          name: accountUser.name,
+          username: accountUser.username,
+          email: accountUser.email || "",
+          theme: accountUser.theme || "dark",
+          idle_timeout_seconds: seconds,
+        }),
+      });
+      let stored = {};
+      try {
+        stored = JSON.parse(localStorage.getItem("inventory-user") || "{}");
+      } catch {
+        stored = {};
+      }
+      localStorage.setItem("inventory-user", JSON.stringify({ ...stored, idle_timeout_seconds: seconds }));
+      window.dispatchEvent(new CustomEvent("inventory-user-changed"));
+      notify(seconds < 60 ? `Idle timeout set to ${seconds} seconds` : `Idle timeout set to ${seconds / 60} minutes`);
+    } catch (err) {
+      setError(err.message);
     }
   }
 
@@ -185,6 +226,18 @@ export default function SettingsPage() {
 
       <section className="settings-section">
         <h3>Account</h3>
+        <label>
+          Idle Timeout
+          <select value={idleTimeout} onChange={handleIdleTimeoutChange}>
+            <option value={30}>30 seconds</option>
+            <option value={60}>1 minute</option>
+            <option value={120}>2 minutes</option>
+            <option value={300}>5 minutes</option>
+            <option value={600}>10 minutes</option>
+            <option value={900}>15 minutes</option>
+            <option value={1800}>30 minutes</option>
+          </select>
+        </label>
         <form onSubmit={handleChangePasskey}>
           <label>
             Current Passkey

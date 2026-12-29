@@ -132,6 +132,8 @@ def ensure_schema(engine=None):
                 connection.execute(text("UPDATE users SET email = '' WHERE email IS NULL"))
             if "is_admin" in columns:
                 connection.execute(text("UPDATE users SET is_admin = 0 WHERE is_admin IS NULL"))
+            if "idle_timeout_seconds" in columns:
+                connection.execute(text("UPDATE users SET idle_timeout_seconds = 300 WHERE idle_timeout_seconds IS NULL"))
             if "failed_login_attempts" in columns:
                 connection.execute(text("UPDATE users SET failed_login_attempts = 0 WHERE failed_login_attempts IS NULL"))
             if "locked_at" in columns:

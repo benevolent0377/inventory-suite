@@ -1,7 +1,7 @@
 from datetime import datetime
 from typing import List, Optional
 
-from pydantic import BaseModel, ConfigDict
+from pydantic import BaseModel, ConfigDict, Field
 
 
 class ProductCreate(BaseModel):
@@ -50,6 +50,8 @@ class UserCreate(BaseModel):
     username: str
     email: str = ""
     theme: str = "dark"
+    # Seconds of inactivity before logout, between 30 seconds and 30 minutes.
+    idle_timeout_seconds: Optional[int] = Field(default=None, ge=30, le=1800)
 
 
 class UserRead(UserCreate):
@@ -57,6 +59,7 @@ class UserRead(UserCreate):
 
     id: int
     is_admin: bool = False
+    idle_timeout_seconds: int = 300
     failed_login_attempts: int = 0
     locked_at: Optional[datetime] = None
     created_at: Optional[datetime] = None
